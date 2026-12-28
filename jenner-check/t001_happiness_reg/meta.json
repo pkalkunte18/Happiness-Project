@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_happiness_reg",
+  "source_file": "Happiness Project (SAS)/report1.sas",
+  "source_blob_sha": "c4506a4c120d3b0b4390a7e97de70dbc08a6fc73",
+  "source_commit": "6cd38e1fe5fe9708b19937653a939af04621b0e3",
+  "notes": "PROC REG (vif tol collin dw spec white) and PROC CORR from report1.sas unchanged; PROC IMPORT of a local path replaced by a datalines step holding the first 60 rows of HappinessDataset (1).csv"
+}

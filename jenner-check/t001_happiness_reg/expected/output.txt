@@ -1,0 +1,189 @@
+                                                          ESP                      04:05 Monday, December 28, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: Ranking                                               
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   6       12790  2131.68480     13.41    <.0001
+                         Error                  53  8428.07453   159.02027                    
+                         Corrected Total        59       21218                                
+
+                               Root MSE            12.61032    R-Square            0.6028
+                               Dependent Mean      31.78333    Adj R-Sq            0.5578
+                               Coeff Var           39.67590
+
+                                                         Parameter Estimates                                                         
+
+                                                                                                       Heteroscedasticity Consistent
+                                      Parameter    Standard                                  Variance    Standard                    
+Variable                        DF     Estimate       Error   t Value  Pr > |t|  Tolerance  Inflation       Error   t Value  Pr > |t|
+------------------------  --------  -----------  ----------  --------  --------  ---------  ---------  ----------  --------  --------
+Intercept                        1    108.53199    50.08049      2.17    0.0347          .          0    58.98952      1.84    0.0714
+GDP_Per_Capita                   1  -0.00029134  0.00010939     -2.66    0.0102    0.39911    2.50556  0.00012799     -2.28    0.0269
+Life_Expectancy                  1     -0.59790     0.71199     -0.84    0.4048    0.31347    3.19012     0.85781     -0.70    0.4888
+Unemployment_Rate                1      0.90388     0.59651      1.52    0.1356    0.78691    1.27079     0.64829      1.39    0.1691
+People_Per_KMsq                  1      0.00277     0.00164      1.68    0.0985    0.90779    1.10158  0.00058029      4.77    <.0001
+Percent_Population_Urban         1     -0.43499     0.13957     -3.12    0.0030    0.54107    1.84820     0.13861     -3.14    0.0028
+Air_Pollution_PPM                1      0.26525     0.11162      2.38    0.0211    0.70889    1.41066     0.09398      2.82    0.0067
+
+                                                                   Collinearity Diagnostics                                                                   
+
+                      Condition  ---------------------------------------------------Proportion of Variation---------------------------------------------------
+  Number  Eigenvalue      Index    Intercept  GDP_Per_Capita  Life_Expectancy  Unemployment_Rate  People_Per_KMsq  Percent_Population_Urban  Air_Pollution_PPM
+--------  ----------  ---------  -----------  --------------  ---------------  -----------------  ---------------  ------------------------  -----------------
+       1     5.14149    1.00000   0.00003860         0.00421       0.00003145            0.00530          0.00430                0.00085030            0.00713
+       2     0.91258    2.37361   0.00001115      0.00079351       0.00000727            0.00888          0.85279                0.00004205         0.00000869
+       3     0.49782    3.21373  1.752351E-7         0.06871       0.00000212            0.02158       0.00064077                0.00003917            0.44462
+       4     0.33100    3.94124   0.00003935         0.24863       0.00001635            0.20466          0.10163                0.00003596            0.04291
+       5     0.09716    7.27450      0.00204         0.16961          0.00132            0.69889          0.00412                   0.01744            0.34770
+       6     0.01948   16.24460      0.00860         0.11657          0.00408         0.00035427          0.02757                   0.86363            0.03506
+       7  0.00047412  104.13558      0.98927         0.39148          0.99454            0.06034          0.00895                   0.11796            0.12257
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                           27       25.49      0.5472
+                                                          ESP                      04:05 Monday, December 28, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: Ranking                                               
+
+                                   
+                                          -------------------------  --------
+                                          Durbin-Watson D               1.197
+                                          Number of Observations           60
+                                          1st Order Autocorrelation     0.358
+
+                                                          ESP                      04:05 Monday, December 28, 2026     3
+
+                                                   The CORR Procedure
+
+       10  Variables:  Ranking  GDP_Per_Capita Life_Expectancy Unemployment_Rate Fertility_Rate People_Per_KMsq
+                       Percent_Population_Urban Percent_Female_Labor Percent_Electricity_Access Air_Pollution_PPM
+
+
+                                                   Simple Statistics
+
+          Variable                           N         Mean      Std Dev         Sum     Minimum       Maximum
+
+          Ranking                           60     31.78333     18.96392        1907     1.00000      65.00000
+          GDP_Per_Capita                    60  29132.40810  23756.14118     1747944  1826.56704  104498.73870
+          Life_Expectancy                   60     78.13918      4.11840        4688    67.95600      84.09976
+          Unemployment_Rate                 60      5.61392      3.10256   336.83500     0.14000      17.22400
+          Fertility_Rate                    60      1.88569      0.45978   113.14160     1.16000       3.11000
+          People_Per_KMsq                   60    306.10047   1047.52854       18366     3.19836    7915.73044
+          Percent_Population_Urban          60     75.22807     15.99139        4514    40.84100     100.00000
+          Percent_Female_Labor              60     52.83600      9.24828        3170    14.87700      72.31100
+          Percent_Electricity_Access        60     99.38668      2.19980        5963    86.76780     100.00000
+          Air_Pollution_PPM                 60     19.83497     17.46946        1190     5.86133      91.18733
+
+
+                                        Pearson Correlation Coefficients, N = 60
+                                              Prob > |r| under H0: Rho=0
+
+                                       Ranking  GDP_Per_Capita  Life_Expectancy  Unemployment_Rate  Fertility_Rate
+
+      Ranking                          1.00000        -0.67609         -0.63029            0.06218         0.20562
+                                                        <.0001           <.0001             0.6370          0.1150
+
+      GDP_Per_Capita                  -0.67609         1.00000          0.73324           -0.09438        -0.40993
+                                        <.0001                           <.0001             0.4732          0.0011
+
+      Life_Expectancy                 -0.63029         0.73324          1.00000            0.18125        -0.52323
+                                        <.0001          <.0001                              0.1658          <.0001
+
+      Unemployment_Rate                0.06218        -0.09438          0.18125            1.00000        -0.15982
+                                        0.6370          0.4732           0.1658                             0.2225
+
+      Fertility_Rate                   0.20562        -0.40993         -0.52323           -0.15982         1.00000
+                                        0.1150          0.0011           <.0001             0.2225
+
+      People_Per_KMsq                 -0.02964         0.17732          0.18200           -0.14281        -0.24274
+                                        0.8221          0.1753           0.1640             0.2764          0.0617
+
+      Percent_Population_Urban        -0.56212         0.52352          0.57206           -0.00261        -0.15364
+                                        <.0001          <.0001           <.0001             0.9842          0.2412
+
+      Percent_Female_Labor            -0.29577         0.38421          0.22573           -0.23292        -0.13761
+                                        0.0218          0.0024           0.0829             0.0733          0.2944
+
+      Percent_Electricity_Access      -0.22501         0.29935          0.31401            0.13843        -0.34288
+                                        0.0839          0.0201           0.0146             0.2915          0.0073
+
+      Air_Pollution_PPM                0.25924        -0.15153         -0.31764           -0.31001         0.26703
+                                        0.0455          0.2478           0.0134             0.0159          0.0392
+
+
+                            People_Per_KMsq  Percent_Population_Urban  Percent_Female_Labor  Percent_Electricity_Access
+
+Ranking                            -0.02964                  -0.56212              -0.29577                    -0.22501
+                                     0.8221                    <.0001                0.0218                      0.0839
+
+GDP_Per_Capita                      0.17732                   0.52352               0.38421                     0.29935
+                                     0.1753                    <.0001                0.0024                      0.0201
+
+Life_Expectancy                     0.18200                   0.57206               0.22573                     0.31401
+                                     0.1640                    <.0001                0.0829                      0.0146
+
+Unemployment_Rate                  -0.14281                  -0.00261              -0.23292                     0.13843
+                                     0.2764                    0.9842                0.0733                      0.2915
+
+Fertility_Rate                     -0.24274                  -0.15364              -0.13761                    -0.34288
+                                     0.0617                    0.2412                0.2944                      0.0073
+
+People_Per_KMsq                     1.00000                   0.25184               0.04830                     0.05781
+                                                               0.0522                0.7140                      0.6608
+
+Percent_Population_Urban            0.25184                   1.00000               0.19072                     0.26393
+                                     0.0522                                          0.1444                      0.0416
+
+Percent_Female_Labor                0.04830                   0.19072               1.00000                     0.03167
+                                     0.7140                    0.1444                                            0.8101
+
+Percent_Electricity_Access          0.05781                   0.26393               0.03167                     1.00000
+                                     0.6608                    0.0416                0.8101
+
+Air_Pollution_PPM                   0.07936                   0.13070              -0.37983                    -0.01128
+                                     0.5467                    0.3196                0.0028                      0.9318
+
+
+                                                                 Air_Pollution_PPM
+
+                                     Ranking                               0.25924
+                                                                            0.0455
+
+                                     GDP_Per_Capita                       -0.15153
+                                                                            0.2478
+
+                                     Life_Expectancy                      -0.31764
+                                                                            0.0134
+
+                                     Unemployment_Rate                    -0.31001
+                                                                            0.0159
+
+                                     Fertility_Rate                        0.26703
+                                                                            0.0392
+
+                                     People_Per_KMsq                       0.07936
+                                                                            0.5467
+
+                                     Percent_Population_Urban              0.13070
+                                                                            0.3196
+
+                                     Percent_Female_Labor                 -0.37983
+                                                                            0.0028
+
+                                     Percent_Electricity_Access           -0.01128
+                                                                            0.9318
+
+                                     Air_Pollution_PPM                     1.00000

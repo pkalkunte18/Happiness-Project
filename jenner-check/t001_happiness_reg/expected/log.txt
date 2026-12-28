@@ -1,0 +1,104 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          data happy;
+4          	infile datalines dlm=',' dsd truncover;
+5          	length Country $40;
+6          	input Ranking Country $ GDP_Per_Capita Life_Expectancy Unemployment_Rate Fertility_Rate People_Per_KMsq Percent_Population_Urban Percent_Female_Labor Percent_Electricity_Access Air_Pollution_PPM;
+7          datalines;
+68         ;
+69         run;
+
+NOTE: The data set WORK.HAPPY has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         /* MISSING FERTILITY RATE -- Model in use */
+72         proc reg data = happy;
+73         	model Ranking = GDP_Per_Capita Life_Expectancy Unemployment_Rate People_Per_KMsq Percent_Population_Urban
+74         Air_Pollution_PPM / vif tol collin dw spec white;
+75         title1 'ESP';
+76         output out = happy2;
+77         proc corr data = happy;
+NOTE: The data set WORK.HAPPY2 has 60 observations and 11 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+78
+79         /*proc autoreg happy2;
+80         model Ranking = GDP_Per_Capita Life_Expectancy Unemployment_Rate People_Per_KMsq Percent_Population_Urban
+81         Percent_Electricity_Access Air_Pollution_PPM/nlag = 1; */
+82
+83         /*OVB testing
+84
+85         data happy3;
+86         set happy2;
+87         yhatsq = yhat*yhat;
+88         yhatcub = yhatsq*yhat;
+89
+90         proc reg data = happy3;
+91         model Ranking = GDP_Per_Capita Unemployment_Rate People_Per_KMsq Percent_Population_Urban
+92         Percent_Female_Labor Air_Pollution_PPM yhatsq yhatcub;
+93
+94         proc reg data = happy3;
+95         model Ranking = GDP_Per_Capita Life_Expectancy Unemployment_Rate People_Per_KMsq Percent_Population_Urban
+96         Percent_Female_Labor Percent_Electricity_Access Air_Pollution_PPM yhatsq yhatcub;
+97         title1 'unrestricted'; */
+98
+99
+100        /*Past models***************************************************************************************************************/
+101
+102        /* ALL VARIABLES IN THIS MODEL
+103        proc reg data = happy;
+104        model Ranking = GDP_Per_Capita Life_Expectancy Unemployment_Rate Fertility_Rate People_Per_KMsq Percent_Population_Urban
+105        Percent_Female_Labor Percent_Electricity_Access Air_Pollution_PPM / vif tol collin ;
+106        title1 'All variables';
+107        */
+108
+109        /* MISSING LIFE EXPECTANCY
+110        proc reg data = happy;
+111        model Ranking = GDP_Per_Capita Unemployment_Rate Fertility_Rate People_Per_KMsq Percent_Population_Urban
+112        Percent_Female_Labor Percent_Electricity_Access Air_Pollution_PPM / vif tol collin ;
+113        title1 'Missing life expectancy';
+114        */
+115
+116        /* MISSING ELECTRICITY ACCESS
+117        proc reg data = happy;
+118        	model Ranking = GDP_Per_Capita Life_Expectancy Unemployment_Rate Fertility_Rate People_Per_KMsq Percent_Population_Urban
+119        Percent_Female_Labor Air_Pollution_PPM / vif tol collin ;
+120        title1 'missing electricity access';
+121        */
+122
+123        /* JUST LIFE EXPECTANCY
+124        proc reg data = happy;
+125        	model Ranking = GDP_Per_Capita Life_Expectancy Unemployment_Rate People_Per_KMsq Percent_Population_Urban
+126        Percent_Female_Labor Air_Pollution_PPM / vif tol collin ;
+127        title1 'Just life expectancy';
+128        */
+129
+130        /* JUST FERTILITY RATE
+131        proc reg data = happy;
+132        model Ranking = GDP_Per_Capita Unemployment_Rate Fertility_Rate People_Per_KMsq Percent_Population_Urban
+133        Percent_Female_Labor Air_Pollution_PPM / vif tol collin ;
+134        title1 'Just Fertility rate';
+135        */
+136
+137        /* JUST ELECTRICITY ACCESS
+138        proc reg data = happy;
+139        	model Ranking = GDP_Per_Capita Unemployment_Rate People_Per_KMsq Percent_Population_Urban
+140        Percent_Female_Labor Percent_Electricity_Access Air_Pollution_PPM / vif tol collin ;
+141        title1 'Just electricity Access';
+142        */
+143
+144        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+145        quit;
